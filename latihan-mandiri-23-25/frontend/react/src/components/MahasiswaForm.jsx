@@ -1,72 +1,126 @@
-// Mini Project - Pertemuan 23-24-25: Controlled form dengan validasi sisi klien (sudah lengkap dari Pertemuan 21-22)
-// onTambah kini memanggil API sungguhan lewat Axios di App.jsx.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-function validate(form) {
-  const errors = {};
-  if (!form.nama.trim()) errors.nama = "Nama wajib diisi";
-  if (!/^\d{7}$/.test(form.nim)) errors.nim = "NIM harus 7 digit angka";
-  return errors;
-}
+function MahasiswaForm({ onTambah, onEdit, mahasiswaEdit, onBatal }) {
+  const [form, setForm] = useState({
+    nama: "",
+    nim: "",
+  });
 
-function MahasiswaForm({ onTambah }) {
-  const [form, setForm] = useState({ nama: "", nim: "" });
-  const [errors, setErrors] = useState({});
-  const [touched, setTouched] = useState({});
+  const [error, setError] = useState("");
 
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  }
+  // Menentukan apakah form sedang dalam mode Edit
+  const isEditing = mahasiswaEdit !== null;
 
-  function handleBlur(e) {
-    const { name } = e.target;
-    setTouched((prev) => ({ ...prev, [name]: true }));
-    setErrors(validate({ ...form }));
-  }
+  // Mengisi form ketika mahasiswa dipilih untuk diedit
+  useEffect(() => {
+    if (mahasiswaEdit) {
+      setForm({
+        nama: mahasiswaEdit.nama,
+        nim: mahasiswaEdit.nim,
+      });
+    } else {
+      setForm({
+        nama: "",
+        nim: "",
+      });
+    }
 
-  function handleSubmit(e) {
+    setError("");
+  }, [mahasiswaEdit]);
+
+  // Menangani perubahan input
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  // Menangani pengiriman form
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const validationErrors = validate(form);
-    setErrors(validationErrors);
-    setTouched({ nama: true, nim: true });
-    if (Object.keys(validationErrors).length > 0) return;
 
-    onTambah({ ...form });
-    setForm({ nama: "", nim: "" });
-    setTouched({});
-    setErrors({});
-  }
+    if (!form.nama.trim()) {
+      setError("Nama mahasiswa wajib diisi.");
+      return;
+    }
+
+    if (!/^\d{7}$/.test(form.nim)) {
+      setError("NIM harus terdiri dari 7 digit angka.");
+      return;
+    }
+
+    setError("");
+
+    let berhasil;
+
+    if (isEditing) {
+      berhasil = await onEdit({
+        nama: form.nama.trim(),
+        nim: form.nim,
+      });
+    } else {
+      berhasil = await onTambah({
+        nama: form.nama.trim(),
+        nim: form.nim,
+      });
+    }
+
+    // Form hanya dikosongkan jika proses berhasil
+    if (berhasil) {
+      setForm({
+        nama: "",
+        nim: "",
+      });
+      setError("");
+    }
+  };
+
+  // Membatalkan proses edit
+  const handleBatal = () => {
+    setForm({
+      nama: "",
+      nim: "",
+    });
+    setError("");
+    onBatal();
+  };
 
   return (
-    <form className="mahasiswa-form" onSubmit={handleSubmit} noValidate>
-      <div className="field">
+    <div className="mahasiswa-form">
+      <h2>{isEditing ? "Edit Mahasiswa" : "Tambah Mahasiswa"}</h2>
+
+      <form onSubmit={handleSubmit}>
         <input
+          type="text"
           name="nama"
-          placeholder="Nama"
+          placeholder="Nama Mahasiswa"
           value={form.nama}
           onChange={handleChange}
-          onBlur={handleBlur}
         />
-        {touched.nama && errors.nama && <span className="error">{errors.nama}</span>}
-      </div>
 
-      <div className="field">
         <input
+          type="text"
           name="nim"
           placeholder="NIM (7 digit)"
           value={form.nim}
           onChange={handleChange}
-          onBlur={handleBlur}
         />
-        {touched.nim && errors.nim && <span className="error">{errors.nim}</span>}
-      </div>
 
-      <button type="submit" disabled={Object.keys(validate(form)).length > 0}>
-        Tambah
-      </button>
-    </form>
+        {error && <p className="error-message">{error}</p>}
+
+        <button type="submit">
+          {isEditing ? "Simpan" : "Tambah"}
+        </button>
+
+        {isEditing && (
+          <button type="button" onClick={handleBatal}>
+            Batal
+          </button>
+        )}
+      </form>
+    </div>
   );
 }
 
