@@ -158,3 +158,160 @@
   color: #999;
   text-align: center;
 }
+
+
+/* ==============================
+   Halaman Program Studi
+   ============================== */
+
+.prodi-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid #e2e2e6;
+  border-radius: 8px;
+}
+
+.prodi-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.prodi-form input,
+.prodi-form select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid #d0d0d5;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.prodi-form button {
+  align-self: flex-start;
+  padding: 8px 20px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  background: #7a0c2e;
+  color: #fff;
+  cursor: pointer;
+}
+
+.prodi-form button:hover {
+  background: #5e0924;
+}
+
+.prodi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prodi-item {
+  border: 1px solid #e2e2e6;
+  border-radius: 8px;
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.prodi-item h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.prodi-item p {
+  margin: 0 0 10px;
+  color: #666;
+  font-size: 14px;
+}
+
+.prodi-item button {
+  margin-right: 8px;
+  padding: 6px 16px;
+  font-size: 13px;
+  border: 1px solid #d0d0d5;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.prodi-item button:hover {
+  background: #f2f2f2;
+}
+
+.prodi-item button:first-child {
+  background: #7a0c2e;
+  border-color: #7a0c2e;
+  color: #fff;
+}
+
+.prodi-item button:first-child:hover {
+  background: #5e0924;
+}
+
+.prodi-error {
+  color: #c0392b;
+  font-size: 14px;
+}
+
+.prodi-empty {
+  color: #888;
+  text-align: center;
+}
+
+.prodi-logout {
+  margin-bottom: 20px;
+  padding: 6px 16px;
+  font-size: 13px;
+  border: 1px solid #d0d0d5;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.prodi-form button[type="button"] {
+  background: #fff;
+  color: #333;
+  border: 1px solid #d0d0d5;
+}
+
+.prodi-form button[type="button"]:hover {
+  background: #f2f2f2;
+}
+
+
+.prodi-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.prodi-item .delete-button {
+  background: #fff;
+  border: 1px solid #d0d0d5;
+  color: #c0392b;
+}
+
+.prodi-item .delete-button:hover {
+  background: #fdf0f0;
+}
+
+
+.prodi-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.prodi-logout {
+  align-self: flex-start;
+}
+
+.prodi-loading {
+  color: #888;
+  text-align: center;
+}

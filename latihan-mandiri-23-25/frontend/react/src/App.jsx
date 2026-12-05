@@ -15,6 +15,7 @@ import MahasiswaForm from "./components/MahasiswaForm";
 import MahasiswaList from "./components/MahasiswaList";
 import LoginForm from "./components/LoginForm";
 import Tentang from "./components/Tentang";
+import ProdiPage from "./components/ProdiPage";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -214,6 +215,7 @@ function App() {
       <Routes>
         <Route path="/" element={<DaftarMahasiswaPage />} />
         <Route path="/tentang" element={<Tentang />} />
+        <Route path="/prodi" element={<ProdiPage />} />
       </Routes>
     </div>
   );
